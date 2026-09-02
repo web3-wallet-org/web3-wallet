@@ -6,7 +6,7 @@
 ## 📁 完整目录树
 
 ```
-wallet/
+web3-wallet-labs/
 ├── cmd/                          # 可执行程序入口
 │   ├── server/                   # API 服务器
 │   │   └── main.go              # HTTP API 服务
@@ -217,8 +217,8 @@ import (
     "github.com/ethereum/go-ethereum/common"
 
     // 本项目
-    "wallet/pkg/gas"
-    "wallet/internal/scanner"
+    "github.com/web3-wallet-org/web3-wallet-labs/pkg/gas"
+    "github.com/web3-wallet-org/web3-wallet-labs/internal/scanner"
 )
 ```
 

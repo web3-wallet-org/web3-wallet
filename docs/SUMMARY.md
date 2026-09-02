@@ -10,7 +10,7 @@ Web3 钱包技术实验集，支持通过小型代码验证以太坊、BSC、Pol
 ## 📂 目录结构总览
 
 ```
-wallet/
+web3-wallet-labs/
 ├── cmd/           # 3个可执行程序：server, worker, cli
 ├── internal/      # 6个核心业务模块（私有）
 ├── pkg/           # 5个公共库（可复用）

@@ -7,7 +7,7 @@ import (
 	"log"
 	"math/big"
 
-	"wallet/pkg/gas"
+	"github.com/web3-wallet-org/web3-wallet-labs/pkg/gas"
 
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/core/types"

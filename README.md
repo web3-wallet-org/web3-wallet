@@ -15,7 +15,7 @@
 - 区块扫描怎样发现目标地址的充值？
 - 简单的限额和名单规则如何表达？
 
-系统化知识总结统一维护在 **Web3 Wallet Notes**；本仓库负责提供可运行证据。
+系统化知识总结统一维护在 **[Web3 Wallet Notes](https://github.com/web3-wallet-org/web3-wallet-notes)**；本仓库负责提供可运行证据。
 
 ## 当前实验
 
@@ -67,6 +67,7 @@ go run cmd/worker/main.go
 - [`docs/STRUCTURE.md`](docs/STRUCTURE.md)：早期目录规划，其中标记为待实现的模块不再默认作为开发路线。
 - [`docs/SUMMARY.md`](docs/SUMMARY.md)：现有实验清单和边界说明。
 
-## 名称迁移
+## 仓库信息
 
-建议 GitHub 仓库最终命名为 `web3-wallet-labs`。当前 module 名仍为 `wallet`，在远程仓库正式重命名时再统一调整为完整 module path。
+- GitHub：[`web3-wallet-org/web3-wallet-labs`](https://github.com/web3-wallet-org/web3-wallet-labs)
+- Go module：`github.com/web3-wallet-org/web3-wallet-labs`
