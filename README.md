@@ -1,73 +1,82 @@
-# Web3 Wallet Labs
+# Web3 Wallet
 
-用于验证 Web3 钱包技术细节的 Go 实验仓库。
+面向 Web3 钱包工程师的一体化仓库（原 `web3-wallet-labs` 与 `web3-wallet-notes` 合并），聚焦两大核心功能：
 
-本仓库不是生产钱包服务，也不以实现完整的充值、提现、归集或托管平台为目标。`server`、`worker` 等入口只是为了在接近真实场景的上下文中验证代码。
+1. **Web3 钱包代码实验**：用可运行的 Go 代码验证 HD 派生、Gas、交易签名广播、扫块、风控与 DEX Swap 聚合。
+2. **Web3 钱包学习笔记**：沉淀原理总结、系统设计、源码分析与面试表达（`docs/` 可直接作为 Obsidian 笔记库打开）。
 
-## 仓库定位
+---
 
-每个实验应围绕一个具体问题展开，例如：
+## 目录结构
 
-- BIP39 助记词如何生成种子？
-- BIP44 派生路径如何影响地址？
-- Legacy 与 EIP-1559 交易如何估算 Gas？
-- EVM 交易如何构造、签名、广播和查询回执？
-- 区块扫描怎样发现目标地址的充值？
-- 简单的限额和名单规则如何表达？
+```text
+web3-wallet/
+├── cmd/                # 场景入口（CLI / HTTP Server / Worker）
+├── internal/           # 核心实现（transfer / scanner / risk 等）
+├── pkg/                # 通用工具包（gas 等）
+├── api/                # 接口定义（http / swap OpenAPI 契约）
+├── config/             # 配置示例
+├── playground/         # 独立实验代码（bip39_bip44 / swap 聚合器等）
+└── docs/               # 学习笔记库（可直接用 Obsidian 打开）
+    ├── README.md       # 笔记总目录
+    ├── eth/            # Ethereum 基础、交易机制、钱包工程与密钥管理
+    ├── Uniswap/        # Uniswap 原理与 Swap 系统设计
+    ├── 精通以太坊/      # 《精通以太坊》章节学习总结
+    ├── labs/           # 钱包实验架构与边界文档
+    └── inbox/          # 尚未归类的零碎记录
+```
 
-系统化知识总结统一维护在 **[Web3 Wallet Notes](https://github.com/web3-wallet-org/web3-wallet-notes)**；本仓库负责提供可运行证据。
+---
 
-## 当前实验
+## 一、核心代码实验
 
-| 实验 | 代码入口 | 验证内容 |
-| --- | --- | --- |
-| BIP39/BIP44 | `playground/bip39_bip44.go` | 助记词、派生路径、地址和私钥 |
-| Gas 参数 | `pkg/gas/` | Gas Limit、Legacy、EIP-1559 和速度档位 |
-| EVM 转账 | `internal/transfer/` | 余额、Nonce、交易构造、签名、广播和回执 |
-| 区块扫描 | `internal/scanner/` | 按区块扫描和充值地址匹配 |
-| 风控规则 | `internal/risk/` | 黑白名单、单笔限额和每日限额 |
-| 场景入口 | `cmd/`、`api/` | CLI、HTTP 和 Worker 形式的组合验证 |
+| 实验模块 | 代码入口 | 验证内容 |
+| :--- | :--- | :--- |
+| BIP39 / BIP44 | `playground/bip39_bip44.go` | 助记词、派生路径、地址与私钥 |
+| DEX Swap 聚合 | `playground/swap/`、`api/swap/openapi.yaml` | 0x / 1inch / KyberSwap 报价、授权、交易构造与订单状态 |
+| Gas 参数估算 | `pkg/gas/` | Gas Limit、Legacy、EIP-1559 与速度档位 |
+| EVM 转账流程 | `internal/transfer/` | 余额、Nonce、交易构造、签名、广播与回执 |
+| 区块扫描 | `internal/scanner/` | 按区块扫描与充值地址匹配 |
+| 风控规则 | `internal/risk/` | 黑白名单、单笔限额与每日限额 |
+| 场景入口 | `cmd/`、`api/http/` | CLI、HTTP 和 Worker 形式的组合验证 |
 
-## 运行
+### 快速运行
 
 ```bash
 go mod download
 go test ./...
 ```
 
-部分实验需要可用的 EVM RPC，请先检查 `config/config.yaml`，不要提交密钥或生产凭据。
-
 示例入口：
 
 ```bash
 go run playground/hello/main.go
 go run playground/bip39_bip44.go
+go run playground/swap/cmd/swap-api/main.go
 go run cmd/cli/main.go
 go run cmd/server/main.go
 go run cmd/worker/main.go
 ```
 
-## 实验规范
+> 部分实验需要可用的 EVM RPC，请先检查 `config/config.yaml`，切勿提交私钥或生产凭据。
 
-新增实验时应包含：
+---
 
-1. 要验证的问题；
-2. 最小运行命令；
-3. 预期结果和测试；
-4. 为简化实验做出的假设；
-5. 生产环境仍需解决的风险；
-6. 对应的 Web3 Wallet Notes 文档链接。
+## 二、学习笔记（`docs/`）
 
-实验代码不因“架构看起来完整”而添加数据库、队列、缓存或微服务。只有当这些组件本身就是验证对象时才引入。
+知识沉淀遵循：
 
-## 文档说明
+```text
+零碎记录 (docs/inbox/) -> 主题笔记 -> 系统设计 -> 最小实验 -> 面试表达
+```
 
-- [`docs/BIP39_BIP44.md`](docs/BIP39_BIP44.md)：HD Wallet 实验笔记。
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)：早期的钱包系统架构推演，不代表当前仓库要实现的产品范围。
-- [`docs/STRUCTURE.md`](docs/STRUCTURE.md)：早期目录规划，其中标记为待实现的模块不再默认作为开发路线。
-- [`docs/SUMMARY.md`](docs/SUMMARY.md)：现有实验清单和边界说明。
+- 完整笔记导航见 [docs/README.md](docs/README.md)
+- 实验架构与设计文档见 [docs/labs/SUMMARY.md](docs/labs/SUMMARY.md)（含 `ARCHITECTURE.md`、`BIP39_BIP44.md`、`STRUCTURE.md`）
+- Swap 实验配套架构图与时序图见 [playground/swap/docs/README.md](playground/swap/docs/README.md)
+
+---
 
 ## 仓库信息
 
-- GitHub：[`web3-wallet-org/web3-wallet-labs`](https://github.com/web3-wallet-org/web3-wallet-labs)
-- Go module：`github.com/web3-wallet-org/web3-wallet-labs`
+- GitHub：[`web3-wallet-org/web3-wallet`](https://github.com/web3-wallet-org/web3-wallet)
+- Go module：`github.com/web3-wallet-org/web3-wallet`

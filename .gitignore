@@ -45,3 +45,9 @@ logs/
 # OS
 .DS_Store
 Thumbs.db
+
+# Obsidian & AI tools
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.claude/
+.lingma/

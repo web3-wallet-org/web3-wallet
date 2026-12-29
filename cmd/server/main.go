@@ -5,8 +5,8 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/web3-wallet-org/web3-wallet-labs/api/http/handler"
-	"github.com/web3-wallet-org/web3-wallet-labs/config"
+	"github.com/web3-wallet-org/web3-wallet/api/http/handler"
+	"github.com/web3-wallet-org/web3-wallet/config"
 )
 
 func main() {

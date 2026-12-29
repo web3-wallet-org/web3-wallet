@@ -10,7 +10,7 @@ import (
 	"github.com/ethereum/go-ethereum/core/types"
 	"github.com/ethereum/go-ethereum/crypto"
 	"github.com/ethereum/go-ethereum/ethclient"
-	"github.com/web3-wallet-org/web3-wallet-labs/pkg/gas"
+	"github.com/web3-wallet-org/web3-wallet/pkg/gas"
 )
 
 // 示例：发送简单转账交易

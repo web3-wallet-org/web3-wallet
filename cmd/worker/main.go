@@ -8,8 +8,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/web3-wallet-org/web3-wallet-labs/config"
-	"github.com/web3-wallet-org/web3-wallet-labs/internal/scanner"
+	"github.com/web3-wallet-org/web3-wallet/config"
+	"github.com/web3-wallet-org/web3-wallet/internal/scanner"
 )
 
 func main() {
